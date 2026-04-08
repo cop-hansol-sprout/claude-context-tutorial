@@ -1,4 +1,4 @@
-import { Radio, Wifi, WifiOff, Trash2 } from 'lucide-react'
+import { Radio, Wifi, WifiOff, Trash2, MonitorX } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useLiveEvents } from '@/hooks/use-live-events'
 import { TimelineEventCard } from '@/components/timeline/timeline-event'
@@ -9,6 +9,7 @@ import { getContextLevel } from '@/engine/context-calculator'
 import { useEffect, useRef, useState, useMemo } from 'react'
 
 const MAX_CONTEXT = 200000
+const IS_REMOTE = typeof window !== 'undefined' && !window.location.hostname.match(/^(localhost|127\.0\.0\.1)$/)
 
 export function LivePanel() {
   const {
@@ -36,6 +37,31 @@ export function LivePanel() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
     }
   }, [events.length])
+
+  if (IS_REMOTE) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <div className="text-center px-8 max-w-md">
+          <MonitorX className="w-12 h-12 text-slate-600 mx-auto mb-4" />
+          <h2 className="text-lg font-semibold text-slate-300 mb-2">로컬 전용 기능입니다</h2>
+          <p className="text-sm text-slate-500 leading-relaxed mb-4">
+            라이브 모드는 로컬에서 실행 중인 백엔드 서버와 Claude Code 훅에 의존합니다.
+            GitHub Pages에서는 시뮬레이션 모드만 사용할 수 있습니다.
+          </p>
+          <div className="bg-slate-800 rounded-lg p-4 text-left">
+            <div className="text-xs text-slate-400 mb-2">로컬에서 실행하려면:</div>
+            <pre className="text-xs text-slate-300 font-mono leading-relaxed">
+{`git clone <repo-url>
+cd claude-context-tutorial
+npm install
+npm run dev          # 프론트엔드
+npm run dev:server   # 백엔드`}
+            </pre>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="flex h-full">
