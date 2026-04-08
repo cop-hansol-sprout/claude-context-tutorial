@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-safe: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-claude-md: #8b5cf6;
+  --color-memory-md: #06b6d4;
+  --color-mcp-tool: #f97316;
+  --color-skill: #3b82f6;
+  --color-rule: #10b981;
+  --color-file-read: #6b7280;
+  --color-conversation: #64748b;
+  --color-hook: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
